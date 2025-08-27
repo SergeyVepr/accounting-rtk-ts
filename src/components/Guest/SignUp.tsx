@@ -1,4 +1,7 @@
 import {useState} from "react";
+import {registerUser} from "../../features/api/accountApi.ts";
+import {useAppDispatch} from "../../app/hooks.ts";
+import {useNavigate} from "react-router";
 
 
 const SignUp = () => {
@@ -7,10 +10,17 @@ const SignUp = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const dispatchApp = useAppDispatch();
+    const navigate = useNavigate();
 
 
-    const handleClickSignUp = () => {
-        alert(`Sign Up with ${login}`);
+
+    const handleClickSignUp =  () => {
+        dispatchApp(registerUser({
+            login,password,firstName,lastName
+        }))
+       navigate("/profile");
+
     }
     const handleClickClear = () => {
         setLogin("");
@@ -18,6 +28,7 @@ const SignUp = () => {
         setFirstName("");
         setLastName("");
         setShowPassword(false);
+
     }
 
     return (

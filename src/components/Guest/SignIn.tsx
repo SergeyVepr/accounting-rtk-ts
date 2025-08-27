@@ -1,14 +1,23 @@
 import {useState} from "react";
+import {useAppDispatch} from "../../app/hooks.ts";
+import {fetchUser} from "../../features/api/accountApi.ts";
+import {useNavigate} from "react-router";
 
 
 const SignIn = () => {
     const [login, setLogin] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
 
 
     const handleClickSignIn = () => {
-        alert(`Sign In with ${login}`);
+        dispatch(fetchUser({
+            login,
+            password
+        }));
+        navigate('/profile');
     }
     const handleClickClear = () => {
         setLogin("");
