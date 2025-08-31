@@ -5,7 +5,7 @@ const initialState = '';
 
 const tokenSlice = createSlice({
     name: 'token',
-    initialState: initialState,
+    initialState: initialState || localStorage.getItem('token'),
     reducers: {
         setToken: (_state, action: PayloadAction<string>) => action.payload,
         clearToken: () => initialState,
@@ -15,7 +15,10 @@ const tokenSlice = createSlice({
             .addCase(registerUser.fulfilled, (_state, action) => {
                 return action.payload.token;
             })
-            .addCase(fetchUser.fulfilled, (_state, action) => action.payload.token)
+            .addCase(fetchUser.fulfilled, (_state, action) => {
+                // localStorage.setItem("token", action.payload.token);
+                return action.payload.token
+            })
             .addCase(changePassword.fulfilled, (_state, action) => action.payload)
     }
 })

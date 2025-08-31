@@ -55,7 +55,7 @@ export const updateUser = createAsyncThunk<UserData, UserData, { state: RootStat
         const response = await fetch(`${base_url}/account/user/${getState().user.login}`, {
             method: "PATCH",
             headers: {
-                'Authorization': getState().token,
+                'Authorization': getState().token!,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(user)
