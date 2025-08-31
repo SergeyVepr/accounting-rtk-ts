@@ -1,6 +1,6 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type {UserProfile} from "../../utils/types";
-import {fetchUser, registerUser} from "../api/accountApi.ts";
+import {fetchUser, registerUser, updateUser} from "../api/accountApi.ts";
 
 const initialState = {} as UserProfile;
 
@@ -19,14 +19,18 @@ const userSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            .addCase(registerUser.fulfilled, (_state, action) =>{
-               return action.payload.user
-            })
-            .addCase(fetchUser.fulfilled, (_state, action) =>{
+            .addCase(registerUser.fulfilled, (_state, action) => {
                 return action.payload.user
+            })
+            .addCase(fetchUser.fulfilled, (_state, action) => {
+                return action.payload.user
+            })
+            .addCase(updateUser.fulfilled, (state, action) => {
+                state.lastName = action.payload.lastName;
+                state.firstName = action.payload.firstName;
             })
     }
 })
 
-export const {setUser, clearUser,changeLastName,changeFirstName} = userSlice.actions;
+export const {setUser, clearUser, changeLastName, changeFirstName} = userSlice.actions;
 export default userSlice.reducer;

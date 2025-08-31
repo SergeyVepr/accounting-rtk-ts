@@ -1,5 +1,5 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import {fetchUser} from "../api/accountApi.ts";
+import {changePassword, fetchUser, registerUser} from "../api/accountApi.ts";
 
 const initialState = '';
 
@@ -11,9 +11,14 @@ const tokenSlice = createSlice({
         clearToken: () => initialState,
     },
     extraReducers: (builder) => {
-        builder.addCase(fetchUser.fulfilled, (_state, action) => action.payload.token);
+        builder
+            .addCase(registerUser.fulfilled, (_state, action) => {
+                return action.payload.token;
+            })
+            .addCase(fetchUser.fulfilled, (_state, action) => action.payload.token)
+            .addCase(changePassword.fulfilled, (_state, action) => action.payload)
     }
 })
 
-export const {setToken,clearToken} = tokenSlice.actions;
+export const {setToken, clearToken} = tokenSlice.actions;
 export default tokenSlice.reducer;

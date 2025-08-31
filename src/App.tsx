@@ -5,7 +5,7 @@ import Profile from "./components/Profile";
 import {useAppSelector} from "./app/hooks.ts";
 
 function App() {
-    const [token] = useAppSelector(state => state.token)
+    const token = useAppSelector(state => state.token)
     return (
         <Routes>
             <Route path="/" element={ token ? <Navigate to={'/profile'}/> : <Guest/>}/>

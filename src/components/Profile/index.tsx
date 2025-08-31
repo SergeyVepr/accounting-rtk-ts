@@ -1,18 +1,16 @@
 import ProfileData from "./ProfileData.tsx";
 import UpdateUser from "./UpdateUser.tsx";
 import {useAppDispatch} from "../../app/hooks.ts";
-import {setToken} from "../../features/token/tokenSlice.ts";
-import {setUser} from "../../features/user/userSlice.ts";
-import type {UserProfile} from "../../utils/types";
+import {clearUser} from "../../features/user/userSlice.ts";
+import {clearToken} from "../../features/token/tokenSlice.ts";
 
 
 const Profile = () => {
     const  dispatch = useAppDispatch();
-    const clearUse = {} as UserProfile;
 
     const handleClickLogout = () => {
-        dispatch(setToken(''));
-        dispatch(setUser(clearUse));
+       dispatch(clearUser());
+       dispatch(clearToken());
     }
 
     return (

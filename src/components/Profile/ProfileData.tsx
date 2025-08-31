@@ -10,7 +10,7 @@ const ProfileData = () => {
             <p>Last name: {lastName}</p>
             <p>Login: {login}</p>
             <ul>
-                {roles.map(role => (<li >{role}</li>))}
+                {roles.map(role => <li key={role}>{role}</li>)}
             </ul>
         </>
     );

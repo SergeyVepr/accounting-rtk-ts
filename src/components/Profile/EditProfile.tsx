@@ -1,36 +1,30 @@
 import {useState} from "react";
+import {useAppDispatch} from "../../app/hooks.ts";
+import {updateUser} from "../../features/api/accountApi.ts";
 
 interface Props {
     close: () => void;
 }
 
 
-const EditProfile = ({close} : Props) => {
-    const [login, setLogin] = useState("");
+const EditProfile = ({close}: Props) => {
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
 
+    const dispatch = useAppDispatch();
+
 
     const handleClickSave = () => {
-        //TODO save and close in edit profile
-        alert(`Edit Profile ${login}`);
+        dispatch(updateUser({firstName, lastName}))
         close();
     }
     const handleClickClear = () => {
-        setLogin("");
         setFirstName("");
         setLastName("");
     }
 
     return (
         <>
-            <label>Login:
-                <input
-                    type={'text'}
-                    onChange={(e) => setLogin(e.target.value.trim())}
-                    value={login}
-                />
-            </label>
             <label>First Name:
                 <input
                     type={'text'}

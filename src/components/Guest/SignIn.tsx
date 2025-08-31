@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useAppDispatch} from "../../app/hooks.ts";
 import {fetchUser} from "../../features/api/accountApi.ts";
-import {useNavigate} from "react-router";
+import {createToken} from "../../utils/constants.ts";
 
 
 const SignIn = () => {
@@ -9,15 +9,11 @@ const SignIn = () => {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const dispatch = useAppDispatch();
-    const navigate = useNavigate();
 
 
     const handleClickSignIn = () => {
-        dispatch(fetchUser({
-            login,
-            password
-        }));
-        navigate('/profile');
+        const token = createToken(login, password);
+        dispatch(fetchUser(token));
     }
     const handleClickClear = () => {
         setLogin("");
