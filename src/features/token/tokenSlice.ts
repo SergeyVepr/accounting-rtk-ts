@@ -1,25 +1,13 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import {changePassword, fetchUser, registerUser} from "../api/accountApi.ts";
 
 const initialState = '';
 
 const tokenSlice = createSlice({
     name: 'token',
-    initialState: initialState || localStorage.getItem('token'),
+    initialState: initialState,
     reducers: {
         setToken: (_state, action: PayloadAction<string>) => action.payload,
         clearToken: () => initialState,
-    },
-    extraReducers: (builder) => {
-        builder
-            .addCase(registerUser.fulfilled, (_state, action) => {
-                return action.payload.token;
-            })
-            .addCase(fetchUser.fulfilled, (_state, action) => {
-                // localStorage.setItem("token", action.payload.token);
-                return action.payload.token
-            })
-            .addCase(changePassword.fulfilled, (_state, action) => action.payload)
     }
 })
 

@@ -1,16 +1,17 @@
-import {useAppSelector} from "../../app/hooks.ts";
+import type {UserProfile} from "../../utils/types";
 
+interface props {
+    data: UserProfile
+}
 
-const ProfileData = () => {
-    const {firstName, lastName, login , roles} = useAppSelector(state => state.user)
-
+const ProfileData = ({data}: props) => {
     return (
         <>
-            <p>First name: {firstName}</p>
-            <p>Last name: {lastName}</p>
-            <p>Login: {login}</p>
+            <p>First name: {data.firstName}</p>
+            <p>Last name: {data.lastName}</p>
+            <p>Login: {data.login}</p>
             <ul>
-                {roles.map(role => <li key={role}>{role}</li>)}
+                {data.roles.map(role => <li key={role}>{role}</li>)}
             </ul>
         </>
     );

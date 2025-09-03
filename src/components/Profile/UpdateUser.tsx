@@ -3,15 +3,18 @@ import {UpdateMode} from "../../utils/types.d";
 import EditProfile from "./EditProfile.tsx";
 import ChangePassword from "./ChangePassword.tsx";
 
+interface Props {
+    login: string;
+}
 
-const UpdateUser = () => {
+const UpdateUser = ({login}: Props) => {
     const [updateMode, setUpdateMode] = useState(UpdateMode.DEFAULT)
 
     switch (updateMode) {
         case UpdateMode.EDIT_PROFILE:
-            return <EditProfile close={() => setUpdateMode(UpdateMode.DEFAULT)} />
+            return <EditProfile login={login} close={() => setUpdateMode(UpdateMode.DEFAULT)} />
         case UpdateMode.CHANGE_PASSWORD:
-            return <ChangePassword close={() => setUpdateMode(UpdateMode.DEFAULT)} />
+            return <ChangePassword  close={() => setUpdateMode(UpdateMode.DEFAULT)} />
         default:
             return (
                 <div>

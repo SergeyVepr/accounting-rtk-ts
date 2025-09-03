@@ -1,6 +1,8 @@
 import {useState} from "react";
-import {useAppDispatch} from "../../app/hooks.ts";
-import {changePassword} from "../../features/api/accountApi.ts";
+import {useAppDispatch, useAppSelector} from "../../app/hooks.ts";
+import {useChangePasswordMutation, useFetchUserQuery} from "../../features/api/accountApi.ts";
+import {setToken} from "../../features/token/tokenSlice.ts";
+import {createToken} from "../../utils/constants.ts";
 
 interface Props {
     close: () => void;
@@ -12,6 +14,9 @@ const ChangePassword = ({close}: Props) => {
         const [showPassword, setShowPassword] = useState(false);
         const [confirmPassword, setConfirmPassword] = useState("");
         const dispatch = useAppDispatch();
+        const [changePassword] = useChangePasswordMutation();
+        const token = useAppSelector(state => state.token);
+        const {data} = useFetchUserQuery(token);
 
 
         const handleClickClear = () => {
@@ -21,15 +26,20 @@ const ChangePassword = ({close}: Props) => {
             setShowPassword(false);
         }
 
-        const handleClickSave = () => {
+        const handleClickSave = async () => {
             if (newPassword === confirmPassword) {
-                dispatch(changePassword({newPassword, oldPassword})
-                )
-                close();
-            } else {
-                alert('password do not match!');
+                try {
+                    await changePassword({newPassword, token: token}).unwrap();
+                    dispatch(setToken(createToken(data!.login, newPassword)));
+                } catch (e) {
+                    console.log('Change password error: ', e)
+                }
+                close()
+            }else{
+                alert("Passwords don't match")
             }
         }
+
 
 
         return (

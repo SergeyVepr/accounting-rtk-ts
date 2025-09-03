@@ -1,22 +1,31 @@
 import {useState} from "react";
-import {useAppDispatch} from "../../app/hooks.ts";
-import {updateUser} from "../../features/api/accountApi.ts";
+import {useAppDispatch, useAppSelector} from "../../app/hooks.ts";
+import {useUpdateUserMutation} from "../../features/api/accountApi.ts";
+import {setToken} from "../../features/token/tokenSlice.ts";
 
 interface Props {
     close: () => void;
+    login: string;
 }
 
 
-const EditProfile = ({close}: Props) => {
+const EditProfile = ({close, login}: Props) => {
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [updateUser] = useUpdateUserMutation();
+    const token = useAppSelector( state => state.token)
 
     const dispatch = useAppDispatch();
 
 
-    const handleClickSave = () => {
-        dispatch(updateUser({firstName, lastName}))
-        close();
+    const handleClickSave = async () => {
+       try{
+           await updateUser({user: {firstName, lastName}, login}).unwrap();
+           dispatch(setToken(token))
+           close();
+       }catch (e) {
+           console.log('Update error: ', e)
+       }
     }
     const handleClickClear = () => {
         setFirstName("");

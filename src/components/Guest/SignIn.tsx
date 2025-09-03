@@ -1,7 +1,8 @@
 import {useState} from "react";
 import {useAppDispatch} from "../../app/hooks.ts";
-import {fetchUser} from "../../features/api/accountApi.ts";
+import { useLazyFetchUserQuery} from "../../features/api/accountApi.ts";
 import {createToken} from "../../utils/constants.ts";
+import {setToken} from "../../features/token/tokenSlice.ts";
 
 
 const SignIn = () => {
@@ -9,12 +10,19 @@ const SignIn = () => {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const dispatch = useAppDispatch();
+    const [fetchUser] = useLazyFetchUserQuery();
 
 
 
-    const handleClickSignIn = () => {
+    const handleClickSignIn = async () => {
         const token = createToken(login, password);
-        dispatch(fetchUser(token));
+        try{
+            await fetchUser(token).unwrap();
+            dispatch(setToken(token));
+        }catch (e) {
+            console.log('Sign in error: ', e)
+        }
+
     }
     const handleClickClear = () => {
         setLogin("");
